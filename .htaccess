@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /lab9_php_modular/project/
+
+# Jangan rewrite file CSS, JS, gambar
+RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|webp)$ [NC]
+RewriteRule .* - [L]
+
+# Jangan rewrite file/direktori asli
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^(.+)$ index.php?page=$1 [L,QSA]
